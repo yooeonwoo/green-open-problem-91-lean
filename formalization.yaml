@@ -1,0 +1,125 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Friendly Bisections of Random Graphs G(n, 1/2) (Green's Open Problem 91 / FKNSS 2022) in Lean 4"
+  description: >-
+    A complete, sorry-free Lean 4 / Mathlib formalization of Ferber-Kwan-Narayanan-Sah-Sawhney
+    (2022, Theorem 1.1) and Ben Green's Open Problem 91 (Furedi's 1988 question): with high
+    probability, G(n, 1/2) admits a bisection in which n - o(n) (and in particular at least
+    99%) of vertices are friendly. Matches Green91.green_91 and Green91.green_91.variants.fknss
+    from google-deepmind/formal-conjectures verbatim.
+  authors:
+    - name: "Eonwoo Yoo"
+      github: "yooeonwoo"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - name: "Eonwoo Yoo"
+      github: "yooeonwoo"
+
+classification:
+  arxiv: ["math.CO", "math.PR"]
+  msc2020: ["05C80", "60C05"]
+
+sources:
+  - title: "Friendly bisections of random graphs"
+    authors:
+      - "Asaf Ferber"
+      - "Matthew Kwan"
+      - "Bhargav Narayanan"
+      - "Ashwin Sah"
+      - "Mehtaab Sawhney"
+    id: "arxiv:2105.13337"
+    type: "paper"
+    location: "https://arxiv.org/abs/2105.13337"
+    relationship: "independently-proves"
+    note: >-
+      Communications of the American Mathematical Society 2 (2022), 380-416 (Theorem 1.1).
+      FKNSS prove that G(n, 1/2) w.h.p. has a bisection where all but o(n) vertices are
+      friendly (solving Furedi's 1988 problem / Ben Green's Open Problem 91). This Lean 4
+      formalization proves both Green91.green_91.variants.fknss and Green91.green_91 via a
+      self-contained elementary argument: gauge-flip symmetry on a global Ising maximizer
+      giving imbalance O(n^(3/5)) by exact second moment, simultaneous central-binomial
+      anti-concentration on row partitions, Rademacher Hoeffding cut discrepancy, and
+      hypergeometric balancing to an exact floor(n/2) bisection.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/f606af160664c5a10952e9a957b100a1cd45bbeb/FormalConjectures/GreensOpenProblems/91.lean"
+    relationship: "builds-on"
+    note: >-
+      Both declarations Green91.green_91 and Green91.green_91.variants.fknss match
+      google-deepmind/formal-conjectures commit f606af160664c5a10952e9a957b100a1cd45bbeb
+      verbatim.
+
+status:
+  scope: >-
+    Proves both Green91.green_91 and Green91.green_91.variants.fknss unconditionally without
+    sorry, native_decide, or custom axioms.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["gemini-4-neon"]
+      framework: "AI-assisted Lean 4 formalization"
+      tool_setup: >-
+        Single-phase Lean 4 formalization under human direction: Gemini 4 Neon formalized
+        the 2,372-line self-contained proof of both FKNSS Theorem 1.1 and the 99% corollary
+        from scratch; coordination, originality audit, Lean 4.35.0-rc2 packaging, and
+        independent verification by Eonwoo Yoo with Gemini 4 Neon.
+      cost:
+        wall_time: "completed on 2026-11-29"
+        spend_usd: "subscription-based"
+        hardware: "Apple Silicon Mac and GitHub Actions"
+      prompting_notes: >-
+        Human maintainer supplied the upstream Formal Conjectures statements and the
+        gauge-symmetric maximizer plus anti-concentration and balancing outline, enforced
+        strict originality and standard-axiom constraints, and ran independent kernel and
+        comparator verification.
+  spend_usd: "subscription-based"
+  notes: >-
+    Developed with AI assistance under human direction and verified mechanically by Lean 4,
+    leanchecker, and Palomar Comparator (Lean, NanoDa, and con-ron).
+
+fidelity:
+  divergences: >-
+    Both theorem declarations Green91.green_91 and Green91.green_91.variants.fknss match
+    google-deepmind/formal-conjectures commit f606af160664c5a10952e9a957b100a1cd45bbeb
+    verbatim in namespace and type. No hypotheses were added, strengthened, or weakened.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Eonwoo Yoo (statement fidelity audit, packaging, and mechanical verification)"
+  notes: >-
+    Self-assessed by the submitting maintainer and verified mechanically with Lean 4 kernel
+    checks, leanchecker, standard-axiom audit, and Palomar Comparator (Lean, NanoDa, and
+    con-ron). No independent human domain-expert mathematical referee has reviewed the proof.
+
+alignment:
+  namespace: "Green91"
+  statements:
+    - source: "FKNSS (2022, Theorem 1.1) / FormalConjectures GreensOpenProblems/91.lean"
+      lean: "Green91.green_91.variants.fknss"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        Exact type signature and declaration name of Green91.green_91.variants.fknss from
+        FormalConjectures/GreensOpenProblems/91.lean; proved using only
+        [propext, Classical.choice, Quot.sound].
+    - source: "Furedi (1988) / Ben Green Open Problem 91 / FKNSS (2022)"
+      lean: "Green91.green_91"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        Exact type signature and declaration name of Green91.green_91 from
+        FormalConjectures/GreensOpenProblems/91.lean; derived from
+        Green91.green_91.variants.fknss using only [propext, Classical.choice, Quot.sound].
+
+acknowledgements: >-
+  Built on Lean 4, Mathlib, the PalomarTemplate starter repository, and statement definitions
+  from Google DeepMind's Formal Conjectures repository (Apache-2.0).
